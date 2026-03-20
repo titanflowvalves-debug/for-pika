@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Pika!</title>
+    <style>
+        :root {
+            --bg-color: #fff9e6; /* Soft Yellow for Pika */
+            --accent-color: #ff4d6d;
+            --text-color: #4a4a4a;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .page {
+            display: none;
+            padding: 20px;
+            max-width: 400px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+        
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); background-color: #ff1a4a; }
+        
+        .options { display: grid; gap: 10px; margin-top: 20px; }
+        .option-btn { background-color: white; color: #333; border: 2px solid var(--accent-color); }
+        .blue-btn { border-color: #3498db; color: #3498db; }
+        .red-btn { border-color: #e74c3c; color: #e74c3c; }
+        
+        .error-msg { color: #e74c3c; font-weight: bold; margin-top: 15px; display: none; }
+        
+        .final-list { font-weight: bold; color: var(--accent-color); font-size: 1.4rem; list-style: none; padding: 0; }
+        .final-list li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1>Hello Pika! ✨</h1>
+        <p>From Your <b>"CHAOS"</b> to my <b>"Pika"</b></p>
+        <p>I thought you are special, hence the wishes also should be special.</p>
+        <button onclick="nextPage(2)">Let's see... →</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h2 id="quiz-title">Quiz Time!</h2>
+        <p id="question-text">1. What is my favorite flower?</p>
+        <div id="options-container" class="options">
+            </div>
+        <p id="error" class="error-msg">❌ TRY AGAIN!</p>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>A Small Gift... 🎁</h1>
+        <p>I thought deeply about what I should give you as a PRESENT.</p>
+        <p>Then I thought, what would be best for you?</p>
+        <button onclick="nextPage(4)">What is it? 🧐</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>"DAHI WADA" 🥣</h1>
+        <p>Since you make the <b>best dahi wada</b> in the world...</p>
+        <p>I will start a <b>WAR</b> for it, if I have to!</p>
+        <button onclick="nextPage(5)">Next... →</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h1>🌙 EID MUBARAK!</h1>
+        <p>To my favorite...</p>
+        <ul class="final-list">
+            <li>PIKA</li>
+            <li>TULIP</li>
+            <li>WHITE PEACOCK</li>
+            <li>PINK DOLPHIN</li>
+            <li>PAGDANDI</li>
+            <li>&</li>
+            <li>DAHI WADA</li>
+        </ul>
+        <p>❤️</p>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const questions = [
+            { q: "1. What is my favorite flower?", options: ["Rose", "Lily", "Mogra", "YOU"], correct: "YOU" },
+            { q: "2. What is my favorite bird?", options: ["Sparrow", "Carrot", "Pigeon", "YOU"], correct: "YOU" },
+            { q: "3. What is my favorite FISH?", options: ["Whale", "Shark", "Goldfish", "YOU"], correct: "YOU" },
+            { q: "4. Choose a color:", options: ["RED (Hate me)", "BLUE (Don't hate me)"], correct: "BLUE (Don't hate me)" }
+        ];
+
+        function loadQuiz() {
+            const quiz = questions[currentStep - 1];
+            document.getElementById('question-text').innerText = quiz.q;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            quiz.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = 'option-btn';
+                if(opt.includes("RED")) btn.classList.add('red-btn');
+                if(opt.includes("BLUE")) btn.classList.add('blue-btn');
+                
+                btn.onclick = () => checkAnswer(opt, quiz.correct);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                document.getElementById('error').style.display = 'none';
+                if (currentStep < questions.length) {
+                    currentStep++;
+                    loadQuiz();
+                } else {
+                    nextPage(3);
+                }
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            if(num === 2) {
+                currentStep = 1;
+                loadQuiz();
+            }
+        }
+    </script>
+</body>
+</html>
